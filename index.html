@@ -64,7 +64,7 @@ body{background:#F1F5F9;color:#0A192F;-webkit-tap-highlight-color:transparent}
   <section id="detailsSection" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 space-y-4">
     <div class="flex items-center justify-between">
       <h3 class="font-extrabold text-sm sm:text-base"><span class="inline-flex w-6 h-6 rounded-full bg-zw-blue text-white text-xs items-center justify-center mr-2">2</span>Your details</h3>
-      <span class="text-[11px] font-semibold text-slate-400">* Required</span>
+      <span class="text-[11px] font-semibold text-slate-400"><span class="text-rose-500">*</span> Required</span>
     </div>
 
     <div>
@@ -85,35 +85,42 @@ body{background:#F1F5F9;color:#0A192F;-webkit-tap-highlight-color:transparent}
         <label for="fPhone" class="block text-xs font-bold text-slate-700 mb-1">Mobile / WhatsApp number <span class="text-rose-500">*</span></label>
         <input id="fPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="98765 43210" oninput="onInput()" onblur="capturePartial()" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-zw-blue bg-slate-50/50 focus:bg-white">
       </div>
+      <div>
+        <label for="fEmail" class="block text-xs font-bold text-slate-700 mb-1">Email <span class="text-rose-500">*</span></label>
+        <input id="fEmail" type="email" autocomplete="email" placeholder="name@company.com" oninput="onInput()" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-zw-blue bg-slate-50/50 focus:bg-white">
+      </div>
+      <div>
+        <label for="fCompany" class="block text-xs font-bold text-slate-700 mb-1">Company / firm <span class="text-rose-500">*</span></label>
+        <input id="fCompany" type="text" autocomplete="organization" placeholder="Company name" oninput="onInput()" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-zw-blue bg-slate-50/50 focus:bg-white">
+      </div>
     </div>
 
-    <details id="more" class="rounded-xl border border-slate-200 bg-slate-50/60">
-      <summary class="cursor-pointer select-none px-3.5 py-2.5 text-xs font-bold text-zw-blue">+ Add GSTIN, email or company <span class="text-slate-400 font-normal">(optional, speeds up your quote)</span></summary>
-      <div class="p-3.5 pt-1 space-y-3.5">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div>
-            <label for="fGst" class="block text-xs font-bold text-slate-700 mb-1">GSTIN</label>
-            <div class="relative">
-              <input id="fGst" type="text" maxlength="15" placeholder="29AAAAA0000A1Z5" oninput="onGst(this)" class="w-full px-3.5 pr-14 py-2.5 rounded-xl border border-slate-300 text-sm font-bold uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-zw-blue bg-white">
-              <span id="gstCount" class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-400">0/15</span>
-            </div>
-            <p id="gstHelp" class="text-[11px] text-slate-400 mt-1">Skip if unregistered. You can share it later.</p>
-          </div>
-          <div>
-            <label for="fCompany" class="block text-xs font-bold text-slate-700 mb-1">Company / firm</label>
-            <input id="fCompany" type="text" autocomplete="organization" placeholder="Company name" oninput="onInput()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-zw-blue bg-white">
-          </div>
+    <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 space-y-3">
+      <label class="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer select-none">
+        <input id="noGst" type="checkbox" onchange="toggleGst()" class="w-4 h-4 accent-blue-600">
+        My business is not GST registered (no GSTIN)
+      </label>
+
+      <div id="gstBox">
+        <label for="fGst" class="block text-xs font-bold text-slate-700 mb-1">GSTIN <span class="text-rose-500">*</span></label>
+        <div class="relative">
+          <input id="fGst" type="text" maxlength="15" placeholder="29AAAAA0000A1Z5" oninput="onGst(this)" class="w-full px-3.5 pr-14 py-3 rounded-xl border border-slate-300 text-sm font-bold uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-zw-blue bg-white">
+          <span id="gstCount" class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-400">0/15</span>
         </div>
-        <div>
-          <label for="fEmail" class="block text-xs font-bold text-slate-700 mb-1">Email</label>
-          <input id="fEmail" type="email" autocomplete="email" placeholder="name@company.com" oninput="onInput()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-zw-blue bg-white">
-        </div>
-        <div>
-          <label for="fNotes" class="block text-xs font-bold text-slate-700 mb-1">City / specific requirement</label>
-          <input id="fNotes" type="text" placeholder="e.g. Bengaluru, need USB dongle" oninput="onInput()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-zw-blue bg-white">
-        </div>
+        <p id="gstHelp" class="text-[11px] text-slate-400 mt-1">Enter your 15-character GSTIN, or tick the box above if unregistered.</p>
       </div>
-    </details>
+
+      <div id="addrBox" class="hidden">
+        <label for="fAddr" class="block text-xs font-bold text-slate-700 mb-1">Company address <span class="text-rose-500">*</span></label>
+        <textarea id="fAddr" rows="3" autocomplete="street-address" placeholder="Door no., street, area, city, state, PIN code" oninput="onInput()" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-zw-blue bg-white"></textarea>
+        <p class="text-[11px] text-slate-400 mt-1">Required for the quote when there is no GSTIN.</p>
+      </div>
+    </div>
+
+    <div>
+      <label for="fNotes" class="block text-xs font-bold text-slate-700 mb-1">City / specific requirement <span class="text-slate-400 font-normal">(optional)</span></label>
+      <input id="fNotes" type="text" placeholder="e.g. Bengaluru, need USB dongle" oninput="onInput()" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-zw-blue bg-slate-50/50 focus:bg-white">
+    </div>
   </section>
 
   <!-- STEP 3 -->
@@ -281,21 +288,31 @@ if (REPLY_PROMISE) $('replyPromise').innerHTML = '<i class="fa-solid fa-bolt mr-
 /* ---------- Form helpers ---------- */
 const cleanPhone = v => { const n = v.replace(/\D/g, '').slice(-10); return /^[6-9]\d{9}$/.test(n) ? n : ''; };
 const GSTIN_RE = /^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z\d]Z[A-Z\d]$/;
+const GST_HELP = 'Enter your 15-character GSTIN, or tick the box above if unregistered.';
 function form() {
   const v = id => $(id).value.trim();
-  return { name: v('fName'), phone: v('fPhone'), mobile: cleanPhone(v('fPhone')), email: v('fEmail'), gst: v('fGst').toUpperCase(), company: v('fCompany'), notes: v('fNotes') };
+  return { name: v('fName'), phone: v('fPhone'), mobile: cleanPhone(v('fPhone')), email: v('fEmail'), noGst: $('noGst').checked,
+    gst: v('fGst').toUpperCase(), company: v('fCompany'), addr: v('fAddr').replace(/\s*\n\s*/g, ', '), notes: v('fNotes') };
+}
+// Show GSTIN box when registered, company address box when unregistered
+function toggleGst() {
+  const no = $('noGst').checked;
+  $('gstBox').classList.toggle('hidden', no);
+  $('addrBox').classList.toggle('hidden', !no);
+  if (no) { $('fGst').value = ''; onGst($('fGst')); $('fAddr').focus(); }
+  else onInput();
 }
 function onGst(el) {
   el.value = el.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
   const n = el.value.length, ok = n === 15 && GSTIN_RE.test(el.value);
   $('gstCount').textContent = n + '/15';
-  $('gstHelp').textContent = ok ? '✓ GSTIN format looks right' : n === 15 ? 'This GSTIN format looks wrong. Please check it.' : 'Skip if unregistered. You can share it later.';
+  $('gstHelp').textContent = ok ? '✓ GSTIN format looks right' : n === 15 ? 'This GSTIN format looks wrong. Please check it.' : GST_HELP;
   $('gstHelp').className = 'text-[11px] mt-1 ' + (ok ? 'text-emerald-600 font-semibold' : n === 15 ? 'text-rose-600 font-semibold' : 'text-slate-400');
   onInput();
 }
 function onInput() {
   summary();
-  try { const f = form(); localStorage.setItem('ts_quote', JSON.stringify({ name: f.name, phone: f.phone, email: f.email, gst: f.gst, company: f.company })); } catch (_) {}
+  try { const f = form(); localStorage.setItem('ts_quote', JSON.stringify({ name: f.name, phone: f.phone, email: f.email, gst: f.gst, company: f.company, noGst: f.noGst, addr: $('fAddr').value.trim() })); } catch (_) {}
 }
 function summary() {
   const s = sel(), seats = s.reduce((a, i) => a + i.qty, 0), f = form();
@@ -315,16 +332,16 @@ function message() {
     `*Name:* ${f.name}`, `*Mobile:* +91 ${f.mobile || f.phone}`];
   if (f.email) L.push(`*Email:* ${f.email}`);
   if (f.company) L.push(`*Company:* ${f.company}`);
-  L.push(`*GSTIN:* ${f.gst || 'Will share later'}`);
+  if (f.noGst) { L.push('*GSTIN:* Unregistered (no GSTIN)'); L.push(`*Company Address:* ${f.addr}`); }
+  else L.push(`*GSTIN:* ${f.gst}`);
   if (f.notes) L.push(`*Note:* ${f.notes}`);
   L.push(`*Source:* ${source}`);
   return L.join('\n');
 }
 
 /* ---------- Validation ---------- */
-function fail(title, msg, id, openMore) {
+function fail(title, msg, id) {
   toast(title, msg, true);
-  if (openMore) $('more').open = true;
   $(id).focus();
   return false;
 }
@@ -333,8 +350,15 @@ function valid() {
   if (!sel().length) { toast('Select software', 'Tap at least one software in step 1.', true); window.scrollTo({ top: 0, behavior: 'smooth' }); return false; }
   if (!f.name) return fail('Name needed', 'Please enter your name.', 'fName');
   if (!f.mobile) return fail('Check mobile number', 'Enter a valid 10-digit Indian mobile number.', 'fPhone');
-  if (f.email && !/^\S+@\S+\.\S+$/.test(f.email)) return fail('Check email', 'This email address looks incomplete.', 'fEmail', true);
-  if (f.gst && !GSTIN_RE.test(f.gst)) return fail('Check GSTIN', 'GSTIN must be 15 characters in the standard format. Clear it to skip.', 'fGst', true);
+  if (!f.email) return fail('Email needed', 'Please enter your email address.', 'fEmail');
+  if (!/^\S+@\S+\.\S+$/.test(f.email)) return fail('Check email', 'This email address looks incomplete.', 'fEmail');
+  if (!f.company) return fail('Company needed', 'Please enter your company / firm name.', 'fCompany');
+  if (f.noGst) {
+    if (f.addr.length < 10) return fail('Company address needed', 'Please enter your full company address (no GSTIN).', 'fAddr');
+  } else {
+    if (!f.gst) return fail('GSTIN needed', 'Enter your GSTIN, or tick "not GST registered" and give your company address.', 'fGst');
+    if (!GSTIN_RE.test(f.gst)) return fail('Check GSTIN', 'GSTIN must be 15 characters in the standard format.', 'fGst');
+  }
   return true;
 }
 
@@ -363,11 +387,12 @@ function notify(channel, text) {
   const f = form(), s = sel();
   const payload = {
     _subject: `[Quote Request ${ref}] ${f.company || f.name}`, _template: 'table', _captcha: 'false',
-    Ref: ref, Channel: channel, Need: inquiry, Name: f.name, Mobile: '+91 ' + f.mobile, Email: f.email || 'N/A',
-    GSTIN: f.gst || 'N/A', Company: f.company || 'N/A', Note: f.notes || 'N/A', Source: source,
+    Ref: ref, Channel: channel, Need: inquiry, Name: f.name, Mobile: '+91 ' + f.mobile, Email: f.email,
+    GSTIN: f.noGst ? 'Unregistered' : f.gst, Company: f.company, 'Company Address': f.noGst ? f.addr : 'N/A',
+    Note: f.notes || 'N/A', Source: source,
     Software: s.map(i => `${i.name} x${i.qty}`).join(' | '), Summary: text
   };
-  if (f.email) payload.email = f.email;
+  payload.email = f.email;
   fetch(FORMSUBMIT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) }).catch(() => {});
 }
 
@@ -425,9 +450,9 @@ function toast(title, msg, err) {
   try {
     const s = JSON.parse(localStorage.getItem('ts_quote') || '{}');
     $('fName').value = s.name || ''; $('fPhone').value = s.phone || ''; $('fEmail').value = s.email || '';
-    $('fCompany').value = s.company || '';
-    if (s.gst) { $('fGst').value = s.gst; onGst($('fGst')); }
-    if (s.email || s.gst || s.company) $('more').open = true;
+    $('fCompany').value = s.company || ''; $('fAddr').value = s.addr || '';
+    if (s.noGst) { $('noGst').checked = true; toggleGst(); $('fAddr').value = s.addr || ''; }
+    else if (s.gst) { $('fGst').value = s.gst; onGst($('fGst')); }
   } catch (_) {}
   render();
 })();
